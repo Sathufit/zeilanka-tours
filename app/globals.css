@@ -1,0 +1,62 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-yaldevi), system-ui, sans-serif;
+  --color-leaf-950: #0c271f;
+  --color-leaf-900: #12352b;
+  --color-leaf-700: #22604c;
+  --color-leaf-200: #c9d6c3;
+  --color-leaf-100: #e4ebd9;
+  --color-rice: #fdfaf3;
+  --color-sand: #f8ebcd;
+  --color-ink: #1b2a24;
+  --color-muted: #4c5d55;
+  --color-turmeric: #f0b02e;
+  --color-whatsapp: #25d366;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+  body {
+    @apply bg-rice font-sans text-lg leading-relaxed text-ink antialiased;
+    font-weight: 450;
+  }
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-turmeric);
+    outline-offset: 3px;
+    box-shadow: 0 0 0 3px var(--color-leaf-900);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *, ::before, ::after {
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@utility wrap {
+  @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+}
+@utility section {
+  @apply py-20 md:py-28;
+}
+@utility heading {
+  @apply text-4xl leading-[1.1] font-semibold tracking-tight md:text-5xl;
+}
+@utility btn {
+  @apply inline-flex min-h-12 items-center justify-center gap-2.5 rounded-full px-6 py-3 text-base font-semibold transition-colors;
+}
