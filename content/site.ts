@@ -40,8 +40,8 @@ const commons = (file: string) => `https://commons.wikimedia.org/wiki/File:${fil
    placeholders from Wikimedia Commons: swap them for yours when you have them. */
 const photos = {
   hero: {
-    src: "/images/bay-palm.jpg",
-    alt: "Palm tree leaning over the calm blue water of Jungle Beach near Galle, with a small boat moored below",
+    src: "/images/palm-beach.jpg",
+    alt: "Golden sand beach with waves rolling in and tall palm trees leaning over the shore",
   },
   guide: { src: "/images/guide.jpg", alt: "Portrait placeholder for the tour guide" },
   galle: { src: "/images/galle-lighthouse.jpg", alt: "The white lighthouse and palm trees on the ramparts of Galle Fort" },
@@ -131,8 +131,8 @@ export const site = {
 
   /* ── CONTACT ── write numbers with the country code; links are built from them. */
   contact: {
-    whatsapp: "+94 77 000 0000",
-    phone: "+94 77 000 0000",
+    whatsapp: "+94 70 211 4762",
+    phone: "+94 70 211 4762",
     email: "hello@example.com",
     town: "", // your base town, once decided
     region: "",
@@ -155,7 +155,7 @@ export const site = {
     tagline: "Safaris, heritage, hills and the sea. See Sri Lanka with a local.",
     photo: photos.hero as Photo,
     // Upright crop of the same photo for phones. Leave "" to use the main photo.
-    mobilePhotoSrc: "/images/bay-palm-mobile.jpg",
+    mobilePhotoSrc: "/images/palm-beach-mobile.jpg",
     whatsappButton: "Chat on WhatsApp",
     toursButton: "View Tours",
     whatsappMessage: "Hi Zeilanka Tours, I'm planning a trip to Sri Lanka and would like to ask about your tours. My travel dates are: ",
