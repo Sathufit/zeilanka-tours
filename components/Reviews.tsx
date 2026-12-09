@@ -1,5 +1,6 @@
 import { site } from "@/content/site";
 import { ExternalLink } from "./ExternalLink";
+import { Reveal } from "./Reveal";
 
 export function Reviews() {
   const { heading, items, linksIntro, links } = site.reviews;
@@ -10,7 +11,7 @@ export function Reviews() {
         <h2 id="reviews-heading" className="heading">{heading}</h2>
         <ul className="mt-12 grid gap-5 md:grid-cols-3">
           {items.map((review, i) => (
-            <li key={i}>
+            <Reveal as="li" delay={i * 110} key={i}>
               <figure className="flex h-full flex-col rounded-2xl bg-rice p-7">
                 <blockquote><p>{review.quote}</p></blockquote>
                 <figcaption className="mt-auto pt-6 text-base">
@@ -18,7 +19,7 @@ export function Reviews() {
                   <span className="text-muted">{review.detail}</span>
                 </figcaption>
               </figure>
-            </li>
+            </Reveal>
           ))}
         </ul>
         {shown.length > 0 && (

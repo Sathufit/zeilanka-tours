@@ -60,3 +60,89 @@
 @utility btn {
   @apply inline-flex min-h-12 items-center justify-center gap-2.5 rounded-full px-6 py-3 text-base font-semibold transition-colors;
 }
+
+/* ─────────────────────────── Motion ───────────────────────────
+   Everything here is decoration: the page reads the same without it,
+   and visitors who ask for less motion get none of it (see the end). */
+
+@theme {
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-rise: rise 1s var(--ease-out-expo) both;
+  --animate-kenburns: kenburns 18s var(--ease-out-expo) both;
+  --animate-marquee: marquee 48s linear infinite;
+  --animate-nudge: nudge 2.2s ease-in-out infinite;
+}
+
+@keyframes rise {
+  from { opacity: 0; translate: 0 28px; filter: blur(6px); }
+}
+@keyframes kenburns {
+  from { scale: 1.14; }
+}
+@keyframes marquee {
+  to { translate: -50% 0; }
+}
+@keyframes nudge {
+  50% { translate: 0 8px; }
+}
+@keyframes pulse-ring {
+  from { scale: 0.6; opacity: 0.9; }
+  to { scale: 2.6; opacity: 0; }
+}
+
+/* Scroll reveal: <Reveal> sets data-inview="false" below the fold, then "true" on arrival. */
+[data-reveal] {
+  transition:
+    opacity 0.9s var(--ease-out-expo) var(--reveal-delay, 0ms),
+    translate 0.9s var(--ease-out-expo) var(--reveal-delay, 0ms),
+    filter 0.9s var(--ease-out-expo) var(--reveal-delay, 0ms);
+}
+[data-inview="false"] {
+  opacity: 0;
+  translate: 0 40px;
+  filter: blur(4px);
+}
+
+/* Route maps: the line draws itself, then each stop pops in along it. */
+.route-map .route-line {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 2.4s var(--ease-out-expo) 0.3s;
+}
+.route-map .route-stop {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition:
+    opacity 0.5s ease calc(0.35s + var(--i) * 0.22s),
+    scale 0.6s var(--ease-out-expo) calc(0.35s + var(--i) * 0.22s);
+}
+[data-inview="false"] .route-line {
+  stroke-dashoffset: 1;
+}
+[data-inview="false"] .route-stop {
+  opacity: 0;
+  scale: 0.4;
+}
+.route-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pulse-ring 2s ease-out infinite;
+}
+
+/* Filtering experiences: cards glide to their new places (React <ViewTransition>). */
+::view-transition-group(*) {
+  animation-duration: 0.55s;
+  animation-timing-function: var(--ease-out-expo);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation: none !important;
+  }
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
+}

@@ -3,7 +3,9 @@ import { Contact } from "@/components/Contact";
 import { Footer } from "@/components/Footer";
 import { Gallery } from "@/components/Gallery";
 import { Hero } from "@/components/Hero";
+import { Marquee } from "@/components/Marquee";
 import { Reviews } from "@/components/Reviews";
+import { RoundTours } from "@/components/RoundTours";
 import { Tours } from "@/components/Tours";
 import { WhatsAppFloat } from "@/components/WhatsAppFloat";
 import { Why } from "@/components/Why";
@@ -21,8 +23,10 @@ export default function Page() {
       </a>
       <Hero />
       <main id="main">
+        <Marquee />
         <About />
         <Tours />
+        <RoundTours />
         <Why />
         <Gallery />
         <Reviews />
