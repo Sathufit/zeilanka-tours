@@ -153,7 +153,7 @@ export const photos = {
 export const site = {
   /* ── YOUR WEBSITE ADDRESS ── no slash at the end. Used for Google, Yandex and sharing.
      Shared by every language (the Russian page lives at this address + /ru). */
-  url: "https://www.zeilankatours.com",
+  url: "https://zeilankatours.com",
 
   /* ── LANGUAGE ── set once per language file. */
   locale: "en" as Locale,
@@ -199,7 +199,7 @@ export const site = {
   contact: {
     whatsapp: "+94 70 211 4762",
     phone: "+94 70 211 4762",
-    email: "", // e.g. "hello@zeilankatours.com" once the domain's email is set up; "" hides it
+    email: "zeilankatours@gmail.com", // "" hides it
     telegram: "", // Telegram username without @, e.g. "zeilankatours"; "" hides it
     town: "", // your base town, once decided
     region: "",

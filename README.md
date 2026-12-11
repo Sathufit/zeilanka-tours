@@ -24,17 +24,17 @@ Check whether you need a cookie consent banner before turning it on, especially 
 
 Each page tells Google and Yandex about the other (hreflang), and both are in `sitemap.xml`.
 
-## Connecting the domain (www.zeilankatours.com)
+## Connecting the domain (zeilankatours.com)
 
 1. Buy `zeilankatours.com` (any registrar: Namecheap, Cloudflare, GoDaddy…).
-2. Vercel → Project → Settings → Domains → add `www.zeilankatours.com` and `zeilankatours.com`,
-   and set the bare domain to redirect to `www`. Add the DNS records Vercel shows at your registrar.
+2. Vercel → Project → Settings → Domains → add `zeilankatours.com` and `www.zeilankatours.com`,
+   and set `www` to redirect to `zeilankatours.com` (the address the site tells Google and Yandex to use). Add the DNS records Vercel shows at your registrar.
 3. If you choose a different domain, change `url` at the top of `content/site.ts`. Everything else follows.
 
 ## After the site is live (this is what brings bookings)
 
 1. **Google Search Console** (search.google.com/search-console): add the site, verify with the
-   HTML tag code (`NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`), then submit `https://www.zeilankatours.com/sitemap.xml`.
+   HTML tag code (`NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`), then submit `https://zeilankatours.com/sitemap.xml`.
 2. **Yandex Webmaster** (webmaster.yandex.com): the same, with `NEXT_PUBLIC_YANDEX_VERIFICATION`.
    Set the region to Sri Lanka under "Regional settings".
 3. **Google Business Profile** (business.google.com): create "Zeilanka Tours" as a tour agency.
@@ -45,7 +45,7 @@ Each page tells Google and Yandex about the other (hreflang), and both are in `s
 
 ## Before going live (all in `content/site.ts`)
 
-- [ ] `url`: your real domain (set to www.zeilankatours.com). The canonical link, sitemap, sharing image and structured data all use it.
+- [ ] `url`: your real domain (set to zeilankatours.com). The canonical link, sitemap, sharing image and structured data all use it.
 - [ ] Full name or business name, SLTDA licence number, years, languages and bio
 - [ ] Every tour's duration, stops and "How the day goes" steps
 - [ ] WhatsApp, phone, email, town and postcode

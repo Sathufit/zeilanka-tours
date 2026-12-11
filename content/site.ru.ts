@@ -1,5 +1,5 @@
 /* ────────────────────────────────────────────────────────────────────────────
-   РУССКАЯ ВЕРСИЯ САЙТА (www.zeilankatours.com/ru)
+   РУССКАЯ ВЕРСИЯ САЙТА (zeilankatours.com/ru)
 
    Photos, phone numbers and links come from content/site.ts:
    change them there once and both languages update. Only the words live here.
