@@ -1,10 +1,11 @@
-import { site } from "@/content/site";
+import type { Site } from "@/content/site";
 import { ExternalLink } from "./ExternalLink";
 import { Reveal } from "./Reveal";
 
-export function Reviews() {
+export function Reviews({ site }: { site: Site }) {
   const { heading, items, linksIntro, links } = site.reviews;
   const shown = Object.entries(links).filter(([, url]) => url);
+  if (items.length === 0) return null; // hidden until there are real reviews
   return (
     <section id="reviews" aria-labelledby="reviews-heading" className="section bg-sand">
       <div className="wrap">

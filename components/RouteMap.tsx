@@ -5,10 +5,12 @@ import { islandPath, labelSide, point, routePath, type Place } from "@/lib/sri-l
 export function RouteMap({
   stops,
   label,
+  names = {},
   showNames = true,
   className = "",
 }: {
   stops: Place[];
+  names?: Partial<Record<Place, string>>;
   label: string;
   showNames?: boolean;
   className?: string;
@@ -44,7 +46,7 @@ export function RouteMap({
               className="fill-white text-[15px] font-semibold"
               style={{ paintOrder: "stroke", stroke: "var(--color-leaf-950)", strokeWidth: 4 }}
             >
-              {stop}
+              {names[stop] ?? stop}
             </text>
             )}
           </g>

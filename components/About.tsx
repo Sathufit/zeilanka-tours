@@ -1,8 +1,8 @@
 import Image from "next/image";
-import { site } from "@/content/site";
+import type { Site } from "@/content/site";
 import { Reveal } from "./Reveal";
 
-export function About() {
+export function About({ site }: { site: Site }) {
   const { about, guide } = site;
   const facts = [
     [about.labels.languages, guide.languages.join(", ")],

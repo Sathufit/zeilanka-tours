@@ -1,8 +1,8 @@
-import { site } from "@/content/site";
+import type { Site } from "@/content/site";
 
 // A slow, endless band of place names. The list is drawn twice so the loop is seamless;
 // the copy is hidden from screen readers, and hovering pauses it.
-export function Marquee() {
+export function Marquee({ site }: { site: Site }) {
   const row = (hidden: boolean) => (
     <ul aria-hidden={hidden || undefined} className="flex shrink-0 items-center">
       {site.marquee.map((place) => (

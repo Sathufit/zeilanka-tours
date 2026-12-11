@@ -1,14 +1,23 @@
 import Image from "next/image";
-import { site, type Tour } from "@/content/site";
-import { tourEnquiryLink } from "@/lib/links";
+import type { Site, Tour } from "@/content/site";
 import { ExternalLink } from "./ExternalLink";
 import { Icon } from "./Icon";
 
-const categoryLabel = Object.fromEntries(site.toursSection.categories.map((c) => [c.id, c.label]));
-
 // One experience: photo, the essentials, and the full plan folded away under "details".
-export function TourCard({ tour, number }: { tour: Tour; number: number }) {
-  const { button, routeLabel, highlightsLabel, planLabel } = site.toursSection;
+export function TourCard({
+  tour,
+  href,
+  number,
+  labels,
+  category,
+}: {
+  tour: Tour;
+  href: string;
+  number: number;
+  labels: Site["toursSection"];
+  category: string;
+}) {
+  const { button, routeLabel, highlightsLabel, planLabel } = labels;
   return (
     <article
       id={tour.id}
@@ -26,7 +35,7 @@ export function TourCard({ tour, number }: { tour: Tour; number: number }) {
         />
         <div aria-hidden="true" className="absolute inset-0 bg-linear-to-t from-leaf-950/70 via-transparent to-leaf-950/25" />
         <p className="absolute top-4 left-4 rounded-full bg-rice/90 px-3 py-1 text-sm font-semibold text-leaf-900 backdrop-blur">
-          {categoryLabel[tour.category]}
+          {category}
         </p>
         <p aria-hidden="true" className="absolute top-3 right-4 text-3xl font-semibold text-white/85 tabular-nums">
           {String(number).padStart(2, "0")}
@@ -77,7 +86,7 @@ export function TourCard({ tour, number }: { tour: Tour; number: number }) {
         </details>
 
         <ExternalLink
-          href={tourEnquiryLink(tour)}
+          href={href}
           aria-label={`${button}: ${tour.title}`}
           className="btn group/btn mt-auto self-start bg-leaf-900 text-white hover:bg-leaf-700"
         >

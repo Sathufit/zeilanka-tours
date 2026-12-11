@@ -1,7 +1,7 @@
 import { getImageProps } from "next/image";
 import type { CSSProperties } from "react";
-import { site } from "@/content/site";
-import { whatsappLink } from "@/lib/links";
+import type { Site } from "@/content/site";
+import { experiencesOf, whatsappLink } from "@/lib/links";
 import { ExternalLink } from "./ExternalLink";
 import { Icon } from "./Icon";
 
@@ -11,13 +11,15 @@ const avif = (srcSet?: string) => srcSet?.replace(/(\/optimized\/\S+)\.webp/g, "
 // Each line of the hero rises in a beat after the one before (with the animate-rise class).
 const beat = (step: number): CSSProperties => ({ animationDelay: `${150 + step * 120}ms` });
 
-export function Hero() {
-  const { hero, nav, a11y, seo, tours } = site;
+export function Hero({ site }: { site: Site }) {
+  const { hero, nav, a11y, seo, tours, languageSwitch } = site;
+  // Menu links only for sections that are on the page.
+  const links = Object.entries(nav).filter(([id]) => id !== "reviews" || site.reviews.items.length > 0);
   const common = { alt: hero.photo.alt, fill: true, sizes: "100vw", loading: "eager", fetchPriority: "high" } as const;
   const { props: desktop } = getImageProps({ ...common, src: hero.photo.src });
   const { props: mobile } = getImageProps({ ...common, src: hero.mobilePhotoSrc || hero.photo.src });
 
-  const experiences = tours.filter((t) => !["round", "transfer"].includes(t.category)).length;
+  const experiences = experiencesOf(site).length;
   const rounds = tours.filter((t) => t.category === "round").length;
   const stats = [
     { value: String(experiences), label: hero.stats.experiences },
@@ -38,9 +40,15 @@ export function Hero() {
         className="absolute inset-0 -z-10 bg-linear-to-t from-leaf-950/95 via-leaf-950/45 via-45% to-leaf-950/40 md:bg-linear-to-r md:from-leaf-950/90 md:via-leaf-950/45 md:to-transparent"
       />
 
-      <nav aria-label={a11y.menu} className="wrap pt-5 md:pt-8">
+      <div className="wrap animate-rise pt-5 md:pt-7">
+        <a href={site.path} className="inline-block">
+          {/* eslint-disable-next-line @next/next/no-img-element -- a small SVG, nothing to optimise */}
+          <img src="/logo-white.svg" alt={seo.businessName} width={835} height={250} className="h-10 w-auto md:h-12" />
+        </a>
+      </div>
+      <nav aria-label={a11y.menu} className="wrap pt-2 md:pt-3">
         <ul className="-mx-2 flex flex-wrap text-base font-medium md:gap-x-3">
-          {Object.entries(nav).map(([id, label], i) => (
+          {links.map(([id, label], i) => (
             <li key={id} style={beat(i * 0.4)} className="animate-rise">
               <a
                 href={`#${id}`}
@@ -50,6 +58,17 @@ export function Hero() {
               </a>
             </li>
           ))}
+          <li style={beat(links.length * 0.4)} className="animate-rise ml-auto">
+            <a
+              href={languageSwitch.href}
+              hrefLang={languageSwitch.hrefLang}
+              lang={languageSwitch.hrefLang}
+              aria-label={languageSwitch.label}
+              className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-white/35 px-3.5 text-sm font-semibold tracking-wide transition-colors hover:bg-white/15"
+            >
+              <span aria-hidden="true">{languageSwitch.short}</span>
+            </a>
+          </li>
         </ul>
       </nav>
 
@@ -67,7 +86,7 @@ export function Hero() {
           {hero.tagline}
         </p>
         <div style={beat(4)} className="animate-rise mt-8 flex flex-col gap-3 sm:flex-row md:mt-10">
-          <ExternalLink href={whatsappLink()} className="btn bg-whatsapp text-leaf-950 shadow-lg shadow-black/20 hover:bg-[#4be083]">
+          <ExternalLink href={whatsappLink(site)} className="btn bg-whatsapp text-leaf-950 shadow-lg shadow-black/20 hover:bg-[#4be083]">
             <Icon name="whatsapp" />
             {hero.whatsappButton}
           </ExternalLink>

@@ -1,19 +1,21 @@
 "use client";
 
 import { startTransition, useState, ViewTransition } from "react";
-import { site, type Tour } from "@/content/site";
+import type { Site, Tour } from "@/content/site";
 import { Reveal } from "./Reveal";
 import { TourCard } from "./TourCard";
 
-type Filter = (typeof site.toursSection.categories)[number]["id"];
+type Labels = Site["toursSection"];
+type Filter = Labels["categories"][number]["id"];
 
 // Filter chips over the experience cards. Changing the filter runs as a transition,
 // so React's <ViewTransition> fades cards in and out and glides the rest into place.
-export function ExperienceGrid({ tours }: { tours: Tour[] }) {
-  const { categories, filterLabel } = site.toursSection;
+export function ExperienceGrid({ tours, labels }: { tours: { tour: Tour; href: string }[]; labels: Labels }) {
+  const { categories, filterLabel } = labels;
   const [filter, setFilter] = useState<Filter>("all");
-  const shown = filter === "all" ? tours : tours.filter((t) => t.category === filter);
-  const count = (id: Filter) => (id === "all" ? tours.length : tours.filter((t) => t.category === id).length);
+  const shown = filter === "all" ? tours : tours.filter(({ tour }) => tour.category === filter);
+  const count = (id: Filter) => (id === "all" ? tours.length : tours.filter(({ tour }) => tour.category === id).length);
+  const categoryLabel = Object.fromEntries(categories.map((c) => [c.id, c.label]));
 
   return (
     <>
@@ -44,10 +46,16 @@ export function ExperienceGrid({ tours }: { tours: Tour[] }) {
       </div>
 
       <ul className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-8">
-        {shown.map((tour, i) => (
-          <ViewTransition key={tour.id} name={`tour-${tour.id}`}>
+        {shown.map((item, i) => (
+          <ViewTransition key={item.tour.id} name={`tour-${item.tour.id}`}>
             <Reveal as="li" delay={(i % 3) * 110}>
-              <TourCard tour={tour} number={tours.indexOf(tour) + 1} />
+              <TourCard
+                tour={item.tour}
+                href={item.href}
+                number={tours.indexOf(item) + 1}
+                labels={labels}
+                category={categoryLabel[item.tour.category]}
+              />
             </Reveal>
           </ViewTransition>
         ))}

@@ -1,7 +1,7 @@
-import { site } from "@/content/site";
+import type { Site } from "@/content/site";
 import { Lightbox } from "./Lightbox";
 
-export function Gallery() {
+export function Gallery({ site }: { site: Site }) {
   const { heading, photos, labels } = site.gallery;
   return (
     <section id="gallery" aria-labelledby="gallery-heading" className="section">

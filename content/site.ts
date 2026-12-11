@@ -12,6 +12,8 @@
 
 import type { Place } from "@/lib/sri-lanka";
 
+export type Locale = "en" | "ru";
+
 export type Photo = {
   src: string;
   alt: string;
@@ -46,7 +48,7 @@ const commons = (file: string) => `https://commons.wikimedia.org/wiki/File:${fil
 
 /* ── PHOTOS ── your own photos have no credit. Ones with a credit are still
    placeholders from Wikimedia Commons: swap them for yours when you have them. */
-const photos = {
+export const photos = {
   hero: {
     src: "/images/galle-fort.jpg",
     alt: "Galle Fort's old sea wall in golden evening light, with the white mosque and lighthouse beyond",
@@ -149,14 +151,36 @@ const photos = {
 } satisfies Record<string, Photo>;
 
 export const site = {
-  /* ── YOUR WEBSITE ADDRESS ── no slash at the end. Used for Google and sharing. */
-  url: "https://www.example.com",
+  /* ── YOUR WEBSITE ADDRESS ── no slash at the end. Used for Google, Yandex and sharing.
+     Shared by every language (the Russian page lives at this address + /ru). */
+  url: "https://www.zeilankatours.com",
 
-  /* ── SEARCH & SOCIAL SHARING ── */
+  /* ── LANGUAGE ── set once per language file. */
+  locale: "en" as Locale,
+  path: "/", // where this language lives on the site
+  ogLocale: "en_US",
+  languageSwitch: { href: "/ru", hrefLang: "ru", label: "Русский", short: "RU" },
+
+  /* ── SEARCH & SOCIAL SHARING ──
+     title: under 60 characters, the words tourists type first.
+     description: under 160 characters, the reason to click. */
   seo: {
-    title: "Zeilanka Tours | Private Sri Lanka Tours & Safaris", // under 60 characters
+    title: "Sri Lanka Private Tours & Round Tours | Zeilanka Tours",
     description:
-      "Zeilanka Tours: Galle Fort, tea estates, kayaking, Yala and Udawalawe safaris, Ella, Kandy and airport transfers in Sri Lanka. Ask on WhatsApp.", // under 160
+      "Private Sri Lanka tours with a licensed local guide: Galle, Yala safaris, Sigiriya, Kandy, Ella, tea estates and 7 to 10 day round tours. Book on WhatsApp.",
+    keywords: [
+      "Sri Lanka private tours",
+      "Sri Lanka tour guide",
+      "Sri Lanka round tour",
+      "Galle city tour",
+      "Yala safari",
+      "Udawalawe safari",
+      "Sigiriya Dambulla tour",
+      "Kandy Ella tour",
+      "Sri Lanka tea plantation tour",
+      "whale watching Mirissa",
+      "Sri Lanka airport transfer",
+    ],
     businessName: "Zeilanka Tours",
     shareImage: photos.hero as Photo, // cropped to 1200x630 automatically
   },
@@ -175,7 +199,8 @@ export const site = {
   contact: {
     whatsapp: "+94 70 211 4762",
     phone: "+94 70 211 4762",
-    email: "hello@example.com",
+    email: "", // e.g. "hello@zeilankatours.com" once the domain's email is set up; "" hides it
+    telegram: "", // Telegram username without @, e.g. "zeilankatours"; "" hides it
     town: "", // your base town, once decided
     region: "",
     postalCode: "",
@@ -186,10 +211,10 @@ export const site = {
 
   /* ── PROFILES ── leave "" to hide. */
   social: {
-    facebook: "https://www.facebook.com/your-page",
-    instagram: "https://www.instagram.com/your-handle",
-    google: "https://www.google.com/maps/place/your-business",
-    tripadvisor: "https://www.tripadvisor.com/your-listing",
+    facebook: "",
+    instagram: "",
+    google: "", // your Google Business Profile link
+    tripadvisor: "",
   },
 
   /* ── 1. HERO ── */
@@ -207,10 +232,13 @@ export const site = {
     whatsappMessage: "Hi Zeilanka Tours, I'm planning a trip to Sri Lanka and would like to ask about your tours. My travel dates are: ",
   },
 
+  /* ── WHERE WE PICK UP ── shown under Contact and in the FAQ, and told to Google. */
+  pickupAreas: ["Galle", "Unawatuna", "Hikkaduwa", "Mirissa", "Weligama", "Bentota", "Colombo", "Negombo"],
+
   /* ── The band of place names that scrolls under the hero. ── */
   marquee: ["Galle", "Yala", "Sigiriya", "Ella", "Kandy", "Sinharaja", "Udawalawe", "Mirissa", "Polonnaruwa", "Nuwara Eliya", "Dambulla", "Madu River", "Colombo", "Ambalangoda"],
 
-  nav: { about: "About", tours: "Experiences", "round-tours": "Round tours", gallery: "Gallery", reviews: "Reviews", contact: "Contact" },
+  nav: { about: "About", tours: "Experiences", "round-tours": "Round tours", gallery: "Gallery", reviews: "Reviews", faq: "FAQ", contact: "Contact" } as Record<string, string>,
 
   /* ── 2. ABOUT ── one quoted line per paragraph. */
   about: {
@@ -271,6 +299,9 @@ export const site = {
     stopsLabel: "Stops",
     moreHeading: "Shorter trips into the hills",
   },
+  // Names on the round-tour maps. Empty in English: the map uses the names in lib/sri-lanka.ts.
+  placeNames: {} as Partial<Record<Place, string>>,
+  countryName: "Sri Lanka",
   transferSection: {
     heading: "Airport pickup & drop-off",
     text: "Private transfers between the airport and any hotel on the island, with stops along the way if you'd like.",
@@ -558,37 +589,78 @@ export const site = {
     labels: { open: "Open photo", close: "Close", previous: "Previous photo", next: "Next photo" },
   },
 
-  /* ── 6. REVIEWS ── PLACEHOLDERS. Replace with real reviews before going live. */
+  /* ── 6. REVIEWS ── the section (and its menu link) stays hidden until there is at least one.
+     Copy real reviews word for word from Google, TripAdvisor or Facebook, e.g.
+     { quote: "Our day in Galle was the highlight of the trip.", name: "Anna", detail: "Germany, March 2027" }, */
   reviews: {
     heading: "What travellers say",
-    items: [
-      { quote: "Placeholder review. Paste a real guest's words here, two or three sentences at most.", name: "Guest name", detail: "Country, month and year" },
-      { quote: "Placeholder review. Reviews that mention a place or a moment from the trip work best.", name: "Guest name", detail: "Country, month and year" },
-      { quote: "Placeholder review. Copy it exactly as written on Google, TripAdvisor or Facebook.", name: "Guest name", detail: "Country, month and year" },
-    ],
+    items: [] as { quote: string; name: string; detail: string }[],
     linksIntro: "Read more reviews on",
     // Leave "" to hide a link.
     links: {
-      Google: "https://www.google.com/maps/place/your-business",
-      TripAdvisor: "https://www.tripadvisor.com/your-listing",
-      Facebook: "https://www.facebook.com/your-page/reviews",
+      Google: "",
+      TripAdvisor: "",
+      Facebook: "",
     },
   },
 
-  /* ── 7. CONTACT ── */
-  contactSection: {
-    heading: "Let's plan your trip",
-    intro: "Send me your dates, how many of you are coming and what you'd love to see. WhatsApp is quickest.",
-    labels: { whatsapp: "WhatsApp", phone: "Phone", email: "Email", base: "Based in", follow: "Follow along", map: "Map showing" },
+  /* ── 7. FAQ ── answers to what travellers search for. Also shown to Google and Yandex. */
+  faq: {
+    heading: "Good to know",
+    items: [
+      {
+        q: "How do I book a tour?",
+        a: "Message us on WhatsApp with your dates, how many of you are travelling and the tours you like. We reply with a plan and a clear price, and confirm everything before your trip.",
+      },
+      {
+        q: "Do you pick up from my hotel?",
+        a: "Yes. Every tour starts and ends at your hotel. We regularly pick up in {areas}, and offer private airport transfers to and from anywhere on the island.",
+      },
+      {
+        q: "Are the tours private?",
+        a: "Yes. Every tour is private, just you and your group, with your own vehicle. You set the pace, and we can stop wherever you like.",
+      },
+      {
+        q: "Can I combine several tours or plan a custom trip?",
+        a: "Of course. Join a few day tours together, stretch a round tour or build a trip from scratch. Tell us what you love and we'll shape the route around it.",
+      },
+      {
+        q: "When is the best time to visit Sri Lanka?",
+        a: "The south and west coasts and the hill country are driest from December to April, which is also the best season for whale watching off Mirissa. The east coast is at its best from May to September, so there is always somewhere sunny.",
+      },
+      {
+        q: "How much does a tour cost?",
+        a: "It depends on the tour, the size of your group and the vehicle you need. Send us your plans on WhatsApp and we'll reply with a clear price, including what is and isn't covered, such as entrance tickets.",
+      },
+    ],
   },
 
-  /* ── 8. FOOTER ── */
+  /* ── 8. CONTACT ── */
+  contactSection: {
+    heading: "Let's plan your trip",
+    intro: "Send us your dates, how many of you are coming and what you'd love to see. WhatsApp is quickest.",
+    labels: {
+      whatsapp: "WhatsApp",
+      telegram: "Telegram",
+      phone: "Phone",
+      email: "Email",
+      base: "Based in",
+      pickup: "Hotel pickup",
+      follow: "Follow along",
+      map: "Map showing",
+    },
+  },
+
+  /* ── 9. FOOTER ── */
   footer: {
     licenceLabel: "SLTDA licence no.",
     creditsLabel: "Photo credits",
     creditsNote: "Photos have been resized and some cropped.",
+    rights: "Private tours across Sri Lanka.",
   },
 
   /* ── SMALL PRINT ── read aloud by screen readers. */
   a11y: { skip: "Skip to content", floatingWhatsapp: "Chat on WhatsApp", menu: "Main" },
 };
+
+export type Site = typeof site;

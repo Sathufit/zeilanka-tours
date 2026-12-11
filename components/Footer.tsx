@@ -1,9 +1,9 @@
-import { site, type Photo } from "@/content/site";
+import type { Photo, Site } from "@/content/site";
 import { socialLinks } from "@/lib/links";
 import { ExternalLink } from "./ExternalLink";
 import { Icon } from "./Icon";
 
-export function Footer() {
+export function Footer({ site }: { site: Site }) {
   const { guide, footer } = site;
   const used: Photo[] = [site.hero.photo, site.about.photo, ...site.tours.map((t) => t.photo), ...site.gallery.photos];
   const credited = [...new Map(used.filter((p) => p.credit).map((p) => [p.src, p])).values()];
@@ -13,13 +13,17 @@ export function Footer() {
       <div className="wrap">
         <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <p className="text-2xl font-semibold">{site.seo.businessName}</p>
+            {/* eslint-disable-next-line @next/next/no-img-element -- a small SVG, nothing to optimise */}
+            <img src="/logo-white.svg" alt={site.seo.businessName} width={835} height={250} className="h-12 w-auto" />
+            <p className="mt-1 text-base text-leaf-200">
+              © {new Date().getFullYear()} {site.seo.businessName}. {site.footer.rights}
+            </p>
             {guide.licenceNumber && (
               <p className="mt-1 text-base text-leaf-200">{footer.licenceLabel} {guide.licenceNumber}</p>
             )}
           </div>
           <ul className="-mx-3 flex">
-            {socialLinks.map(([id, name, url]) => (
+            {socialLinks(site).map(([id, name, url]) => (
               <li key={id}>
                 <ExternalLink href={url} aria-label={name} className="grid size-12 place-items-center rounded-full hover:bg-leaf-700">
                   <Icon name={id} className="size-6" />

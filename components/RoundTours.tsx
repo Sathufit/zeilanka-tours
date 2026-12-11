@@ -1,20 +1,23 @@
 import Image from "next/image";
-import { site, type Tour } from "@/content/site";
+import type { Site, Tour } from "@/content/site";
 import { tourEnquiryLink } from "@/lib/links";
 import { ExternalLink } from "./ExternalLink";
 import { Icon } from "./Icon";
 import { Reveal } from "./Reveal";
 import { RouteMap } from "./RouteMap";
 
-const rounds = site.tours.filter((t) => t.category === "round");
-const transfer = site.tours.find((t) => t.category === "transfer");
-const s = site.roundToursSection;
+// The map's description, with place names in the page's language.
+const mapProps = (site: Site, stops: NonNullable<Tour["mapStops"]>) => ({
+  stops,
+  names: site.placeNames,
+  label: `${site.roundToursSection.mapLabel} ${stops.map((p) => site.placeNames[p] ?? p).join(", ")}`,
+});
 
-function Enquire({ tour, light = false }: { tour: Tour; light?: boolean }) {
+function Enquire({ site, tour, light = false }: { site: Site; tour: Tour; light?: boolean }) {
   const { button } = site.toursSection;
   return (
     <ExternalLink
-      href={tourEnquiryLink(tour)}
+      href={tourEnquiryLink(site, tour)}
       aria-label={`${button}: ${tour.title}`}
       className={`btn group/btn ${light ? "bg-turmeric text-leaf-950 hover:bg-[#f5c254]" : "bg-leaf-900 text-white hover:bg-leaf-700"}`}
     >
@@ -26,7 +29,8 @@ function Enquire({ tour, light = false }: { tour: Tour; light?: boolean }) {
 }
 
 // A signature multi-day tour: big photo with the route map floating over it, and the plan day by day.
-function FeaturedRound({ tour, flip }: { tour: Tour; flip: boolean }) {
+function FeaturedRound({ site, tour, flip }: { site: Site; tour: Tour; flip: boolean }) {
+  const s = site.roundToursSection;
   return (
     <article id={tour.id} aria-labelledby={`${tour.id}-title`} className="grid scroll-mt-6 items-center gap-10 lg:grid-cols-2 lg:gap-16">
       <Reveal className={`relative ${flip ? "lg:order-2" : ""}`}>
@@ -50,7 +54,7 @@ function FeaturedRound({ tour, flip }: { tour: Tour; flip: boolean }) {
             delay={200}
             className={`absolute -bottom-8 w-40 rounded-3xl border border-white/10 bg-leaf-950/85 p-3 shadow-2xl backdrop-blur-md sm:w-48 ${flip ? "-left-3 lg:-left-8" : "-right-3 lg:-right-8"}`}
           >
-            <RouteMap stops={tour.mapStops} label={`${s.mapLabel} ${tour.mapStops.join(", ")}`} />
+            <RouteMap {...mapProps(site, tour.mapStops)} />
           </Reveal>
         )}
       </Reveal>
@@ -95,7 +99,7 @@ function FeaturedRound({ tour, flip }: { tour: Tour; flip: boolean }) {
         </details>
 
         <div className="mt-8">
-          <Enquire tour={tour} light />
+          <Enquire site={site} tour={tour} light />
         </div>
       </Reveal>
     </article>
@@ -103,7 +107,7 @@ function FeaturedRound({ tour, flip }: { tour: Tour; flip: boolean }) {
 }
 
 // A shorter trip: compact card with a mini map of where it goes.
-function ShortRound({ tour, delay }: { tour: Tour; delay: number }) {
+function ShortRound({ site, tour, delay }: { site: Site; tour: Tour; delay: number }) {
   return (
     <Reveal as="article" delay={delay} id={tour.id} aria-labelledby={`${tour.id}-title`} className="group flex scroll-mt-6 flex-col overflow-hidden rounded-3xl bg-leaf-900 ring-1 ring-white/10 transition-[translate] duration-500 ease-out-expo hover:-translate-y-1.5">
       <div className="relative aspect-16/10 overflow-hidden">
@@ -136,13 +140,12 @@ function ShortRound({ tour, delay }: { tour: Tour; delay: number }) {
             ))}
           </ul>
           <div className="mt-auto">
-            <Enquire tour={tour} light />
+            <Enquire site={site} tour={tour} light />
           </div>
         </div>
         {tour.mapStops && (
           <RouteMap
-            stops={tour.mapStops}
-            label={`${s.mapLabel} ${tour.mapStops.join(", ")}`}
+            {...mapProps(site, tour.mapStops)}
             showNames={false}
             className="hidden w-20 shrink-0 self-start sm:block"
           />
@@ -152,7 +155,10 @@ function ShortRound({ tour, delay }: { tour: Tour; delay: number }) {
   );
 }
 
-export function RoundTours() {
+export function RoundTours({ site }: { site: Site }) {
+  const s = site.roundToursSection;
+  const rounds = site.tours.filter((t) => t.category === "round");
+  const transfer = site.tours.find((t) => t.category === "transfer");
   const featured = rounds.filter((t) => t.featured);
   const short = rounds.filter((t) => !t.featured);
   return (
@@ -171,7 +177,7 @@ export function RoundTours() {
 
         <div className="mt-16 space-y-24 md:mt-20 md:space-y-32">
           {featured.map((tour, i) => (
-            <FeaturedRound key={tour.id} tour={tour} flip={i % 2 === 1} />
+            <FeaturedRound key={tour.id} site={site} tour={tour} flip={i % 2 === 1} />
           ))}
         </div>
 
@@ -182,7 +188,7 @@ export function RoundTours() {
             </Reveal>
             <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
               {short.map((tour, i) => (
-                <ShortRound key={tour.id} tour={tour} delay={(i % 3) * 110} />
+                <ShortRound key={tour.id} site={site} tour={tour} delay={(i % 3) * 110} />
               ))}
             </div>
           </>
@@ -203,7 +209,7 @@ export function RoundTours() {
               </div>
             </div>
             <ExternalLink
-              href={tourEnquiryLink(transfer)}
+              href={tourEnquiryLink(site, transfer)}
               className="btn shrink-0 self-start bg-leaf-950 text-white hover:bg-leaf-900 md:self-auto"
             >
               <Icon name="whatsapp" />

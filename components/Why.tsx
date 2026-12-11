@@ -1,8 +1,8 @@
-import { site } from "@/content/site";
+import type { Site } from "@/content/site";
 import { Icon } from "./Icon";
 import { Reveal } from "./Reveal";
 
-export function Why() {
+export function Why({ site }: { site: Site }) {
   return (
     <section id="why" aria-labelledby="why-heading" className="section bg-leaf-900 text-white">
       <div className="wrap">
