@@ -62,7 +62,7 @@ export function structuredData(site: Site) {
           "@type": "ContactPoint",
           contactType: "reservations",
           telephone: contact.whatsapp,
-          availableLanguage: ["English", "Russian"],
+          availableLanguage: ["English", "Russian", "Sinhala"],
           areaServed: "LK",
         },
         founder: { "@id": guideId },

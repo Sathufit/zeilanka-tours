@@ -191,7 +191,7 @@ export const site = {
     jobTitle: "SLTDA-licensed Tourist Guide Lecturer",
     licenceNumber: "", // your SLTDA licence number; "" hides it
     yearsOfExperience: 0, // 0 hides it
-    languages: ["English", "Sinhala"],
+    languages: ["English", "Russian", "Sinhala"],
     areasCovered: ["Galle and the south coast", "Yala", "Udawalawe", "Colombo", "Kandy", "Ella"],
   },
 
@@ -619,6 +619,10 @@ export const site = {
       {
         q: "Are the tours private?",
         a: "Yes. Every tour is private, just you and your group, with your own vehicle. You set the pace, and we can stop wherever you like.",
+      },
+      {
+        q: "Which languages do you guide in?",
+        a: "English, Russian and Sinhala. You can message us on WhatsApp in any of them.",
       },
       {
         q: "Can I combine several tours or plan a custom trip?",
