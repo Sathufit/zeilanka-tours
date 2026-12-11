@@ -51,7 +51,20 @@ const photos = {
     src: "/images/galle-fort.jpg",
     alt: "Galle Fort's old sea wall in golden evening light, with the white mosque and lighthouse beyond",
   },
-  guide: { src: "/images/guide.jpg", alt: "Portrait placeholder for the tour guide" },
+  guide: {
+    src: "/images/guide.jpg",
+    alt: "Your guide smiling in front of a golden painting of rows of Buddha figures",
+    position: "50% 30%",
+  },
+  guideDambulla: {
+    src: "/images/guide-dambulla.jpg",
+    alt: "Your guide by the lotus pond at the Dambulla cave temple, under the overhanging rock",
+  },
+  guideGallery: {
+    src: "/images/guide-gallery.jpg",
+    alt: "Your guide in a Galle art gallery beside an old carved wooden figure",
+    position: "50% 30%",
+  },
   galle: { src: "/images/galle-lighthouse.jpg", alt: "The white lighthouse and palm trees on the ramparts of Galle Fort", position: "50% 12%" },
   littleAdamsPeak: {
     src: "/images/little-adams-peak.jpg",
@@ -152,7 +165,7 @@ export const site = {
   guide: {
     name: "Kaveesh",
     jobTitle: "SLTDA-licensed Tourist Guide Lecturer",
-    licenceNumber: "SLTDA/XXX/0000", // "" hides it
+    licenceNumber: "", // your SLTDA licence number; "" hides it
     yearsOfExperience: 0, // 0 hides it
     languages: ["English", "Sinhala"],
     areasCovered: ["Galle and the south coast", "Yala", "Udawalawe", "Colombo", "Kandy", "Ella"],
@@ -204,6 +217,9 @@ export const site = {
     heading: "A Journey Through People, Nature and the Heritage of Sri Lanka",
     greeting: "Ayubowan! Welcome to Sri Lanka.",
     photo: photos.guide as Photo,
+    // A second, smaller photo overlapping the first. Delete these two lines to hide it.
+    insetPhoto: photos.guideDambulla as Photo,
+    insetCaption: "On tour at the Dambulla cave temple",
     bio: [
       "I am a Sri Lankan with a deep passion for my country's cultural heritage, natural environment and traditional way of life. My professional journey began in the plantation industry as a Trainee Planter, eventually progressing to the position of Manager.",
       "Throughout my career, I gained extensive experience in the cultivation and processing of Ceylon tea, rubber, cinnamon, cardamom, cloves and other plantation crops. Working across different regions brought me close to Sinhala, Tamil and Muslim communities and their traditions, and gave me a strong appreciation for Sri Lanka's natural environment and agricultural heritage.",
@@ -536,7 +552,7 @@ export const site = {
       photos.dambullaTemple,
       photos.goldenBuddha,
       photos.maskPortrait,
-      photos.beachSunset,
+      photos.guideGallery,
       photos.teaTasting,
     ] as Photo[],
     labels: { open: "Open photo", close: "Close", previous: "Previous photo", next: "Next photo" },

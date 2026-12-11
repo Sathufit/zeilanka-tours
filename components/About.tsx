@@ -13,14 +13,36 @@ export function About() {
   return (
     <section id="about" aria-labelledby="about-heading" className="section">
       <div className="wrap grid gap-10 md:grid-cols-[5fr_7fr] md:items-start md:gap-16">
-        <Reveal className="relative aspect-4/5 overflow-hidden rounded-3xl bg-leaf-200 md:sticky md:top-8">
-          <Image
-            src={about.photo.src}
-            alt={about.photo.alt}
-            fill
-            sizes="(min-width: 1152px) 430px, (min-width: 768px) 40vw, 92vw"
-            className="object-cover"
-          />
+        <Reveal className="relative mb-14 md:sticky md:top-8 md:mb-0">
+          <div className="relative aspect-4/5 overflow-hidden rounded-3xl bg-leaf-200">
+            <Image
+              src={about.photo.src}
+              alt={about.photo.alt}
+              fill
+              sizes="(min-width: 1152px) 430px, (min-width: 768px) 40vw, 92vw"
+              className="object-cover"
+              style={{ objectPosition: about.photo.position }}
+            />
+          </div>
+          {about.insetPhoto && (
+            <Reveal
+              as="figure"
+              delay={250}
+              className="absolute -bottom-12 -left-3 w-[46%] -rotate-2 rounded-2xl bg-rice p-2 shadow-xl sm:-left-6 md:-left-8"
+            >
+              <div className="relative aspect-square overflow-hidden rounded-xl bg-leaf-200">
+                <Image
+                  src={about.insetPhoto.src}
+                  alt={about.insetPhoto.alt}
+                  fill
+                  sizes="(min-width: 1152px) 215px, (min-width: 768px) 20vw, 46vw"
+                  className="object-cover"
+                  style={{ objectPosition: about.insetPhoto.position }}
+                />
+              </div>
+              <figcaption className="px-1 pt-2 pb-0.5 text-sm leading-tight font-medium text-muted">{about.insetCaption}</figcaption>
+            </Reveal>
+          )}
         </Reveal>
         <Reveal delay={150}>
           <p className="text-2xl font-semibold text-leaf-700 md:text-3xl">{about.greeting}</p>
